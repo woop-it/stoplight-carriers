@@ -5,6 +5,8 @@ For the best delivery service, each product must be attributed a type. This allo
 | Code                          | Title                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------- |
 | `TYPOLOGY_DANGEROUS`          | Dangerous products                                                        |
+| `TYPOLOGY_DANGEROUS_LIMITED_QUANTITY` | Dangerous products in limited quantity (LQ)                               |
+| `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` | Dangerous products in excepted quantity (EQ)                              |
 | `TYPOLOGY_FRAGILE`            | Fragile products                                                          |
 | `TYPOLOGY_FRESH`              | Fresh                                                                     |
 | `TYPOLOGY_FROZEN`             | Frozen                                                                    |
@@ -16,9 +18,36 @@ For the best delivery service, each product must be attributed a type. This allo
 | `TYPOLOGY_VOLUMINOUS`         | Bulky product                                                             |
 | `TYPOLOGY_VOLUMINOUS_FRAGILE` | Bulky and fragile product                                                 |
 | `TYPOLOGY_NON_STANDARD`       | Non-standard product                                                      |
+| `TYPOLOGY_PALLET_GENERIC`     | General merchandise pallet                                                |
+| `TYPOLOGY_HIGHT_VALUE`        | High value products                                                       |
+| `TYPOLOGY_LIVING_ANIMALS`     | Living animals                                                            |
+| `TYPOLOGY_MEDICAL_PRODUCTS`   | Medical products                                                          |
+| `TYPOLOGY_FURNITURE`          | Furniture                                                                 |
 | `TYPOLOGY_FRAGILE_FURNITURE`    | Fragile furniture|
 | `TYPOLOGY_SMALL_FURNITURE`         | Small furniture                                                             |
 | `TYPOLOGY_LARGE_FURNITURE` | Bulky and large furniture                                                 |
 | `TYPOLOGY_ASSEMBLED_FURNITURE`       | Furniture delivered assembled                     
 
 _The configuration of type per product is manual, please contact us._
+
+## Dangerous goods
+
+The product type determines the dangerous goods fields sent in `packages.products`, in the POST/quotes and the POST/deliveries.
+
+| Field               | `TYPOLOGY_DANGEROUS` (ADR) | `TYPOLOGY_DANGEROUS_LIMITED_QUANTITY` (LQ) | `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` (EQ) |
+| ------------------- | -------------------------- | ------------------------------------------ | ------------------------------------------- |
+| `onuCode`           | Expected                   | Not sent                                   | Not sent                                    |
+| `adrClassification` | Expected                   | Not sent                                   | Not sent                                    |
+| `packagingCode`     | Expected                   | Not sent                                   | Not sent                                    |
+| `packagingCount`    | Expected                   | Not sent                                   | Expected                                    |
+| `environmentalRisk` | Expected                   | Expected                                   | Expected                                    |
+| `technicalName`     | Expected                   | Not sent                                   | Not sent                                    |
+| `quantityCode`      | Expected                   | Not sent                                   | Not sent                                    |
+| `packagingType`     | Optional                   | Not sent                                   | Not sent                                    |
+| `description`       | Optional                   | Not sent                                   | Not sent                                    |
+| `volumeWeight`      | Optional                   | Not sent                                   | Not sent                                    |
+
+- These rules are checked when the order is created with the current version of the API. Orders created another way may not follow them: a field marked "Expected" can be missing, and a field marked "Not sent" can be present.
+- Text fields are free text: no format or list of values is enforced.
+- Product fields are sent from version 1.1.0.
+- In the POST/appointments, the product type is sent without the dangerous goods fields.
