@@ -1702,7 +1702,7 @@
                             "packagingCount": 1,
                             "environmentalRisk": false,
                             "technicalName": "AEROSOLS",
-                            "quantityCode": "LTR"
+                            "quantityCode": "PBT"
                           }
                         ]
                       }
@@ -1888,7 +1888,7 @@
                           "unit": "cm"
                         },
                         "weight": {
-                          "value": 3,
+                          "value": 0.2,
                           "unit": "kg"
                         },
                         "quantity": 1,
@@ -1899,7 +1899,7 @@
                             "label": "Sample of solvent",
                             "quantity": 1,
                             "weight": {
-                              "value": 0.5,
+                              "value": 0.01,
                               "unit": "kg"
                             },
                             "packagingCount": 1,
@@ -3070,17 +3070,38 @@
           },
           "addressLine2": {
             "type": "string",
+            "nullable": true,
             "description": "Additional address of the location"
           },
           "elevator": {
-            "type": "boolean",
-            "nullable": true,
-            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string"
+            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "boolean",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "floor": {
-            "type": "integer",
-            "nullable": true,
-            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string"
+            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "integer",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "postalCode": {
             "type": "string",
@@ -3088,6 +3109,7 @@
           },
           "doorCode": {
             "type": "string",
+            "nullable": true,
             "description": "Door code"
           },
           "city": {
@@ -3104,6 +3126,7 @@
           },
           "comment": {
             "type": "string",
+            "nullable": true,
             "description": "Additional comments"
           },
           "type": {
@@ -3174,17 +3197,38 @@
           },
           "addressLine2": {
             "type": "string",
+            "nullable": true,
             "description": "Additional address of the location"
           },
           "elevator": {
-            "type": "boolean",
-            "nullable": true,
-            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string"
+            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "boolean",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "floor": {
-            "type": "integer",
-            "nullable": true,
-            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string"
+            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "integer",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "postalCode": {
             "type": "string",
@@ -3512,7 +3556,6 @@
         "required": [
           "firstName",
           "lastName",
-          "phone",
           "email"
         ],
         "properties": {
@@ -3526,6 +3569,7 @@
           },
           "phone": {
             "type": "string",
+            "nullable": true,
             "description": "The telephone number of the store contact"
           },
           "email": {
@@ -3823,7 +3867,7 @@
                 },
                 "packagingType": {
                   "type": "string",
-                  "description": "Packaging type. Free text, no format is enforced\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "Packing group (`I`, `II` or `III`) or type of packaging, as provided by the retailer. Free text, no format is enforced\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
                 },
                 "description": {
                   "type": "string",
@@ -3839,7 +3883,7 @@
                 },
                 "quantityCode": {
                   "type": "string",
-                  "description": "Quantity code. Free text, no list of values is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "Quantity code. Usual values: `PBT` (gross weight), `PNT` (net weight), `LTR` (litres). Free text, other values are possible\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
                 },
                 "volumeWeight": {
                   "type": "number",
@@ -4553,7 +4597,7 @@
             }
           },
           "stop": {
-            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval"
+            "$ref": "#/components/schemas/stop"
           }
         },
         "required": [
@@ -4658,7 +4702,8 @@
             "$ref": "#/components/schemas/address"
           },
           "infos": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "interval": {
             "type": "array",
@@ -4670,7 +4715,7 @@
             "$ref": "#/components/schemas/contactWithLocalization"
           },
           "stop": {
-            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval"
+            "$ref": "#/components/schemas/stop"
           }
         },
         "required": [
@@ -4678,6 +4723,29 @@
           "interval",
           "contact"
         ]
+      },
+      "stop": {
+        "title": "Delivery stop (stop)",
+        "type": "object",
+        "nullable": true,
+        "description": "Delivery stop information including planned interval. Can be null.",
+        "required": [
+          "references"
+        ],
+        "properties": {
+          "references": {
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval/properties/references"
+          },
+          "sequenceNumber": {
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval/properties/sequenceNumber"
+          },
+          "route": {
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval/properties/route"
+          },
+          "plannedInterval": {
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval/properties/plannedInterval"
+          }
+        }
       },
       "postQuote": {
         "allOf": [
@@ -5054,7 +5122,7 @@
           },
           "referenceNumber": {
             "type": "string",
-            "description": "Order reference, store number. Can be the same as the orderId. Optional, sent if provided by the retailer."
+            "description": "Order reference, store number. Equals the orderId if the retailer does not provide one."
           },
           "productsPrice": {
             "$ref": "#/components/schemas/productPrice"
@@ -5101,6 +5169,7 @@
         },
         "required": [
           "orderId",
+          "referenceNumber",
           "retailer",
           "packages",
           "services"
@@ -5185,7 +5254,7 @@
           },
           "referenceNumber": {
             "type": "string",
-            "description": "Order reference, store number. Can be the same as the orderId. Optional, sent if provided by the retailer."
+            "description": "Order reference, store number. Equals the orderId if the retailer does not provide one."
           },
           "productsPrice": {
             "$ref": "#/components/schemas/productPrice"
@@ -5223,6 +5292,7 @@
         },
         "required": [
           "orderId",
+          "referenceNumber",
           "retailer",
           "packages",
           "services",
@@ -5893,14 +5963,34 @@
             "$ref": "#/components/schemas/country"
           },
           "floor": {
-            "type": "integer",
-            "nullable": true,
-            "description": "Specifies the floor of the address in question. Can also be an empty string"
+            "description": "Specifies the floor of the address in question. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "integer",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "elevator": {
-            "type": "boolean",
-            "nullable": true,
-            "description": "Indicates whether the address has a lift. Can also be an empty string"
+            "description": "Indicates whether the address has a lift. Can also be an empty string",
+            "oneOf": [
+              {
+                "type": "boolean",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ]
+              }
+            ]
           },
           "doorCode": {
             "type": "string",
