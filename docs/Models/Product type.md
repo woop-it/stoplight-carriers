@@ -49,5 +49,5 @@ The product type determines the dangerous goods fields sent in `packages.product
 
 - These rules are checked when the order is created with the current version of the API. Orders created another way may not follow them: a field marked "Expected" can be missing, and a field marked "Not sent" can be present.
 - Text fields are free text: no format or list of values is enforced.
-- Product fields are sent from version 1.1.0.
+- The dangerous goods fields were added in April 2025. They are sent to all integrations in version 1.1.0 or later. In version 1.0.0, only the product type is sent.
 - In the POST/appointments, the product type is sent without the dangerous goods fields.

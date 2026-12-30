@@ -45,7 +45,7 @@
       "type": "string",
       "description": "Barcode format",
       "enum": [
-        128
+        "128"
       ],
       "example": "128",
       "x-stoplight": {
