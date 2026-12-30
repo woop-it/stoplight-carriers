@@ -3843,7 +3843,7 @@
                 },
                 "volumeWeight": {
                   "type": "number",
-                  "description": "Volumetric weight. No unit is sent with this value\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "Number sent as provided by the retailer. No unit is sent with this value\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
                 }
               }
             }
@@ -5498,7 +5498,7 @@
         },
         "properties": {
           "deliveryId": {
-            "$ref": "./models/delivery/deliveryId.json",
+            "$ref": "./models/Delivery/deliveryId.json",
             "x-stoplight": {
               "id": "xkzkyuz7n7453"
             }
