@@ -56,7 +56,6 @@
                         "id": "string",
                         "subType": "EXCHANGE_PLACE_STORE"
                       },
-                      "infos": "Travaux sur le boulevard.",
                       "interval": [
                         {
                           "start": "2019-12-04T12:30:00+0000",
@@ -181,7 +180,6 @@
                         "id": "string",
                         "subType": "EXCHANGE_PLACE_STORE"
                       },
-                      "infos": "Travaux sur le boulevard.",
                       "interval": [
                         {
                           "start": "2019-12-04T12:30:00+0000",
@@ -286,7 +284,6 @@
                         "id": "string",
                         "subType": "EXCHANGE_PLACE_STORE"
                       },
-                      "infos": "Doorbell out of order.",
                       "interval": [
                         {
                           "start": "2019-12-04T12:30:00+0000",
@@ -450,7 +447,6 @@
                         "id": "string",
                         "subType": "EXCHANGE_PLACE_STORE"
                       },
-                      "infos": "string",
                       "interval": [
                         {
                           "start": "string",
@@ -505,7 +501,6 @@
                         "id": "string",
                         "subType": "EXCHANGE_PLACE_STORE"
                       },
-                      "infos": "string",
                       "interval": [
                         {
                           "start": "string",
@@ -640,7 +635,6 @@
                         "networkOperatorCode": "NetworkOperator_001",
                         "boxCategoryId": "BoxCategory_001"
                       },
-                      "infos": "string",
                       "interval": [
                         {
                           "start": "string",
@@ -685,7 +679,6 @@
                         "id": "1849U",
                         "carrierCode": "chronopost"
                       },
-                      "infos": "string",
                       "interval": [
                         {
                           "start": "string",
@@ -1612,6 +1605,313 @@
                       }
                     }
                   }
+                },
+                "Example with dangerous goods (ADR)": {
+                  "value": {
+                    "orderId": "65zq1d5qz1d56q1",
+                    "quoteId": "4zd5z4d5zd",
+                    "referenceNumber": "65zq1d5qz1d56q1-456",
+                    "retailer": {
+                      "name": "Enseigne A",
+                      "code": "enseigne-a",
+                      "store": {
+                        "id": "store123",
+                        "name": "Magasin C",
+                        "contact": {
+                          "firstName": "Pierre",
+                          "lastName": "Dupond",
+                          "phone": "+33600000000",
+                          "email": "pierre.dupond@mail.fr"
+                        }
+                      }
+                    },
+                    "picking": {
+                      "contact": {
+                        "firstName": "Michel",
+                        "lastName": "Dupont",
+                        "phone": "+33600000000",
+                        "email": "michel.dupont@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "237 rue du Ballon",
+                        "postalCode": "59110",
+                        "city": "La Madeleine",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-04T12:30:00+0000",
+                          "end": "2019-12-04T13:30:00+0000"
+                        }
+                      ]
+                    },
+                    "delivery": {
+                      "contact": {
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "phone": "+33600000000",
+                        "email": "john.doe@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "165 avenue de Bretagne",
+                        "postalCode": "59000",
+                        "city": "Lille",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-06T13:00:00+0000",
+                          "end": "2019-12-06T15:00:00+0000"
+                        }
+                      ]
+                    },
+                    "packages": [
+                      {
+                        "length": {
+                          "value": 30,
+                          "unit": "cm"
+                        },
+                        "width": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "height": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "weight": {
+                          "value": 3,
+                          "unit": "kg"
+                        },
+                        "quantity": 1,
+                        "type": "PACKAGE",
+                        "products": [
+                          {
+                            "type": "TYPOLOGY_DANGEROUS",
+                            "label": "Aerosol paint",
+                            "quantity": 6,
+                            "weight": {
+                              "value": 0.5,
+                              "unit": "kg"
+                            },
+                            "onuCode": "1950",
+                            "adrClassification": "2",
+                            "packagingCode": "4G",
+                            "packagingCount": 1,
+                            "environmentalRisk": false,
+                            "technicalName": "AEROSOLS",
+                            "quantityCode": "LTR"
+                          }
+                        ]
+                      }
+                    ],
+                    "services": [
+                      "SERVICE_FRONT_HOME"
+                    ]
+                  }
+                },
+                "Example with dangerous goods in limited quantity (LQ)": {
+                  "value": {
+                    "orderId": "65zq1d5qz1d56q1",
+                    "quoteId": "4zd5z4d5zd",
+                    "referenceNumber": "65zq1d5qz1d56q1-456",
+                    "retailer": {
+                      "name": "Enseigne A",
+                      "code": "enseigne-a",
+                      "store": {
+                        "id": "store123",
+                        "name": "Magasin C",
+                        "contact": {
+                          "firstName": "Pierre",
+                          "lastName": "Dupond",
+                          "phone": "+33600000000",
+                          "email": "pierre.dupond@mail.fr"
+                        }
+                      }
+                    },
+                    "picking": {
+                      "contact": {
+                        "firstName": "Michel",
+                        "lastName": "Dupont",
+                        "phone": "+33600000000",
+                        "email": "michel.dupont@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "237 rue du Ballon",
+                        "postalCode": "59110",
+                        "city": "La Madeleine",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-04T12:30:00+0000",
+                          "end": "2019-12-04T13:30:00+0000"
+                        }
+                      ]
+                    },
+                    "delivery": {
+                      "contact": {
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "phone": "+33600000000",
+                        "email": "john.doe@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "165 avenue de Bretagne",
+                        "postalCode": "59000",
+                        "city": "Lille",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-06T13:00:00+0000",
+                          "end": "2019-12-06T15:00:00+0000"
+                        }
+                      ]
+                    },
+                    "packages": [
+                      {
+                        "length": {
+                          "value": 30,
+                          "unit": "cm"
+                        },
+                        "width": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "height": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "weight": {
+                          "value": 3,
+                          "unit": "kg"
+                        },
+                        "quantity": 1,
+                        "type": "PACKAGE",
+                        "products": [
+                          {
+                            "type": "TYPOLOGY_DANGEROUS_LIMITED_QUANTITY",
+                            "label": "Aerosol paint",
+                            "quantity": 2,
+                            "weight": {
+                              "value": 0.5,
+                              "unit": "kg"
+                            },
+                            "environmentalRisk": false
+                          }
+                        ]
+                      }
+                    ],
+                    "services": [
+                      "SERVICE_FRONT_HOME"
+                    ]
+                  }
+                },
+                "Example with dangerous goods in excepted quantity (EQ)": {
+                  "value": {
+                    "orderId": "65zq1d5qz1d56q1",
+                    "quoteId": "4zd5z4d5zd",
+                    "referenceNumber": "65zq1d5qz1d56q1-456",
+                    "retailer": {
+                      "name": "Enseigne A",
+                      "code": "enseigne-a",
+                      "store": {
+                        "id": "store123",
+                        "name": "Magasin C",
+                        "contact": {
+                          "firstName": "Pierre",
+                          "lastName": "Dupond",
+                          "phone": "+33600000000",
+                          "email": "pierre.dupond@mail.fr"
+                        }
+                      }
+                    },
+                    "picking": {
+                      "contact": {
+                        "firstName": "Michel",
+                        "lastName": "Dupont",
+                        "phone": "+33600000000",
+                        "email": "michel.dupont@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "237 rue du Ballon",
+                        "postalCode": "59110",
+                        "city": "La Madeleine",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-04T12:30:00+0000",
+                          "end": "2019-12-04T13:30:00+0000"
+                        }
+                      ]
+                    },
+                    "delivery": {
+                      "contact": {
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "phone": "+33600000000",
+                        "email": "john.doe@mail.fr"
+                      },
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "165 avenue de Bretagne",
+                        "postalCode": "59000",
+                        "city": "Lille",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-06T13:00:00+0000",
+                          "end": "2019-12-06T15:00:00+0000"
+                        }
+                      ]
+                    },
+                    "packages": [
+                      {
+                        "length": {
+                          "value": 30,
+                          "unit": "cm"
+                        },
+                        "width": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "height": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "weight": {
+                          "value": 3,
+                          "unit": "kg"
+                        },
+                        "quantity": 1,
+                        "type": "PACKAGE",
+                        "products": [
+                          {
+                            "type": "TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY",
+                            "label": "Sample of solvent",
+                            "quantity": 1,
+                            "weight": {
+                              "value": 0.5,
+                              "unit": "kg"
+                            },
+                            "packagingCount": 1,
+                            "environmentalRisk": true
+                          }
+                        ]
+                      }
+                    ],
+                    "services": [
+                      "SERVICE_FRONT_HOME"
+                    ]
+                  }
                 }
               }
             }
@@ -1809,7 +2109,7 @@
                   },
                   "comment": {
                     "type": "string",
-                    "description": "Free comment"
+                    "description": "Free comment. Contains \" - \" if no comment has been entered"
                   }
                 },
                 "required": [
@@ -2648,6 +2948,14 @@
                     }
                   }
                 },
+                "cancel_booking": {
+                  "value": {
+                    "action": "cancel_booking",
+                    "payload": {
+                      "bookingId": "23DEDE"
+                    }
+                  }
+                },
                 "timeslots_search": {
                   "value": {
                     "action": "timeslots_search",
@@ -2725,9 +3033,9 @@
               }
             }
           },
-          "description": "Contains the information needed to (1) create booking or (2) search a time slot.\n"
+          "description": "Contains the information needed to (1) create booking, (2) search a time slot or (3) cancel a booking.\n"
         },
-        "description": "This method is used for two different purposes: \n- Create booking \n- Search for an available time slot \n\nThe body is dynamic depending on the value contained in the \"action\" field"
+        "description": "This method is used for three different purposes: \n- Create booking \n- Search for an available time slot \n- Cancel a booking \n\nThe body is dynamic depending on the value contained in the \"action\" field"
       }
     }
   },
@@ -2766,11 +3074,13 @@
           },
           "elevator": {
             "type": "boolean",
-            "description": "Indicates whether the address has a lift\nDefault value: FALSE"
+            "nullable": true,
+            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string"
           },
           "floor": {
             "type": "integer",
-            "description": "Specifies the floor of the address in question\nDefault value: 0"
+            "nullable": true,
+            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string"
           },
           "postalCode": {
             "type": "string",
@@ -2786,15 +3096,11 @@
           },
           "district": {
             "type": "string",
-            "description": "Borough name"
+            "nullable": true,
+            "description": "Borough name\nDefault value: null. Can also be an empty string"
           },
           "country": {
-            "type": "string",
-            "enum": [
-              "FR",
-              "BE"
-            ],
-            "description": "The Country code (ISO 3166-1 alpha-2)"
+            "$ref": "#/components/schemas/country"
           },
           "comment": {
             "type": "string",
@@ -2835,7 +3141,7 @@
             "$ref": "./models/PickUpPoint/boxCategoryId.json"
           },
           "coordinates": {
-            "$ref": "#/components/schemas/coordinates"
+            "$ref": "#/components/schemas/locationCoordinates"
           }
         }
       },
@@ -2872,11 +3178,13 @@
           },
           "elevator": {
             "type": "boolean",
-            "description": "Indicates whether the address has a lift\nDefault value: FALSE"
+            "nullable": true,
+            "description": "Indicates whether the address has a lift\nDefault value: null. Can also be an empty string"
           },
           "floor": {
             "type": "integer",
-            "description": "Specifies the floor of the address in question\nDefault value: 0"
+            "nullable": true,
+            "description": "Specifies the floor of the address in question\nDefault value: null. Can also be an empty string"
           },
           "postalCode": {
             "type": "string",
@@ -2888,15 +3196,11 @@
           },
           "district": {
             "type": "string",
-            "description": "Borough name"
+            "nullable": true,
+            "description": "Borough name\nDefault value: null. Can also be an empty string"
           },
           "country": {
-            "type": "string",
-            "enum": [
-              "FR",
-              "BE"
-            ],
-            "description": "The Country code (ISO 3166-1 alpha-2)"
+            "$ref": "#/components/schemas/country"
           },
           "type": {
             "type": "string",
@@ -2924,7 +3228,7 @@
               "PICKUP_POINT_RELAY_WITHOUT_LOCKER",
               "PICKUP_POINT_DRIVE"
             ],
-            "description": "type = exchange place ,\nsubtype = \n- EXCHANGE_PLACE_STORE\n- EXCHANGE_PLACE_PFU\n- EXCHANGE_PLACE_STORAGE\n\ntype = pickup point ,\nsubtype = \n- PICKUP_POINT_AGENCY\n- PICKUP_POINT_POST_OFFICE\n- PICKUP_POINT_RELAY_WITH_LOCKER\n- PICKUP_POINT_RELAY_WITHOUT_LOCKER\n- PICKUP_POINT_DRIVE"
+            "description": "type = exchange place ,\nsubtype = \n- EXCHANGE_PLACE_STORE\n- EXCHANGE_PLACE_PFU\n- EXCHANGE_PLACE_STORAGE\n\ntype = pickup point ,\nsubtype = \n- PICKUP_POINT_AGENCY\n- PICKUP_POINT_POST_OFFICE\n- PICKUP_POINT_RELAY_WITH_LOCKER\n- PICKUP_POINT_RELAY_WITHOUT_LOCKER\n- PICKUP_POINT_DRIVE\n\nIn POST/quotes, the subtype is not sent when type = pickup point"
           },
           "networkOperatorCode": {
             "$ref": "./models/PickUpPoint/networkOperatorCode.json"
@@ -2933,9 +3237,108 @@
             "$ref": "./models/PickUpPoint/boxCategoryId.json"
           },
           "coordinates": {
-            "$ref": "#/components/schemas/coordinates"
+            "$ref": "#/components/schemas/locationCoordinates"
           }
         }
+      },
+      "country": {
+        "type": "string",
+        "title": "Country (country)",
+        "description": "The Country code (ISO 3166-1 alpha-2). XI is used for Northern Ireland.",
+        "enum": [
+          "FR",
+          "BE",
+          "LU",
+          "DE",
+          "ES",
+          "IT",
+          "AD",
+          "MC",
+          "NL",
+          "CH",
+          "GB",
+          "RE",
+          "GP",
+          "PT",
+          "HU",
+          "HR",
+          "SI",
+          "PL",
+          "SK",
+          "CZ",
+          "AT",
+          "XI",
+          "IE",
+          "AU",
+          "NZ",
+          "LT",
+          "LI",
+          "LV",
+          "RO",
+          "SE",
+          "AM",
+          "BG",
+          "BL",
+          "CA",
+          "CN",
+          "CY",
+          "MT",
+          "GL",
+          "FO",
+          "DK",
+          "EE",
+          "FI",
+          "GF",
+          "GR",
+          "GT",
+          "JP",
+          "MA",
+          "MD",
+          "MF",
+          "MQ",
+          "MX",
+          "NO",
+          "PF",
+          "PH",
+          "PM",
+          "TF",
+          "WF",
+          "RU",
+          "SA",
+          "TH",
+          "TW",
+          "UA",
+          "US",
+          "VU",
+          "YT",
+          "NC",
+          "ZA",
+          "BR",
+          "CL",
+          "AL",
+          "DZ",
+          "BD",
+          "BY",
+          "CI",
+          "EG",
+          "ET",
+          "ID",
+          "IN",
+          "JO",
+          "KH",
+          "LA",
+          "LK",
+          "MG",
+          "MM",
+          "MY",
+          "PK",
+          "TN",
+          "TR",
+          "VN",
+          "TZ",
+          "BJ",
+          "HK"
+        ]
       },
       "interval": {
         "title": "Date slot (interval)",
@@ -3046,7 +3449,6 @@
         "required": [
           "firstName",
           "lastName",
-          "phone",
           "email"
         ],
         "properties": {
@@ -3060,7 +3462,8 @@
           },
           "phone": {
             "type": "string",
-            "description": "The telephone number of the end customer"
+            "nullable": true,
+            "description": "The telephone number of the end customer, if provided"
           },
           "email": {
             "type": "string",
@@ -3099,6 +3502,35 @@
             "timezone": "string",
             "isProfessional": true,
             "companyName": "string"
+          }
+        }
+      },
+      "storeContact": {
+        "title": "Store contact (storeContact)",
+        "description": "Information on the store contact.",
+        "type": "object",
+        "required": [
+          "firstName",
+          "lastName",
+          "phone",
+          "email"
+        ],
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "The first name of the store contact"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The last name of the store contact"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The telephone number of the store contact"
+          },
+          "email": {
+            "type": "string",
+            "description": "The e-mail address of the store contact"
           }
         }
       },
@@ -3224,9 +3656,6 @@
             "description": "references if provided by the retailer",
             "items": {
               "type": "object",
-              "required": [
-                "reference"
-              ],
               "properties": {
                 "reference": {
                   "type": "string",
@@ -3234,7 +3663,70 @@
                   "example": "ZRD3578UYG4"
                 },
                 "barcode": {
-                  "$ref": "./models/barcode.yaml"
+                  "type": "object",
+                  "description": "Barcode / QRCode",
+                  "required": [
+                    "value",
+                    "type",
+                    "format"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "description": "Barcode value",
+                      "example": "123456"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Barcode display type",
+                      "enum": [
+                        "barcode"
+                      ]
+                    },
+                    "format": {
+                      "type": "string",
+                      "description": "Barcode format",
+                      "enum": [
+                        "128"
+                      ]
+                    }
+                  }
+                },
+                "state": {
+                  "type": "object",
+                  "description": "Package state, if provided by the retailer. Sent from version 1.7.0",
+                  "required": [
+                    "value",
+                    "date"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "description": "Package state value",
+                      "enum": [
+                        "SHIPPED"
+                      ]
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Date of the package state"
+                    }
+                  }
+                },
+                "containerId": {
+                  "type": "object",
+                  "description": "Pallet and/or trailer containing the package. Sent with the state `SHIPPED`, from version 1.7.0",
+                  "properties": {
+                    "palletId": {
+                      "type": "string",
+                      "description": "Pallet identifier"
+                    },
+                    "trailerId": {
+                      "type": "string",
+                      "description": "Trailer identifier"
+                    }
+                  }
                 }
               }
             }
@@ -3253,7 +3745,7 @@
           },
           "products": {
             "type": "array",
-            "description": "List of products in the package",
+            "description": "List of products in the package. Sent as an array of products from version 1.1.0\n\nThe dangerous goods fields depend on the product type. They are expected when the order is created with the current version of the API, but may be missing on orders created another way.\n\nIn POST/appointments, the dangerous goods fields (`onuCode`, `adrClassification`, `packagingCode`, `packagingCount`, `packagingType`, `description`, `environmentalRisk`, `technicalName`, `quantityCode`, `volumeWeight`) and `originCountry`, `hsCode`, `weight`, `length`, `width`, `height` are never sent.",
             "items": {
               "type": "object",
               "required": [
@@ -3265,20 +3757,93 @@
                 },
                 "ean": {
                   "type": "string",
+                  "nullable": true,
                   "description": "Product EAN"
                 },
                 "cug": {
                   "type": "string",
+                  "nullable": true,
                   "description": "Product Cug"
                 },
                 "label": {
                   "type": "string",
+                  "nullable": true,
                   "description": "Product name"
                 },
                 "quantity": {
                   "type": "integer",
                   "default": 1,
                   "description": "Quantity of product in the package"
+                },
+                "volume": {
+                  "type": "integer",
+                  "description": "Product volume. No unit is sent with this value"
+                },
+                "originCountry": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/country"
+                    }
+                  ],
+                  "description": "Country of origin of the product"
+                },
+                "hsCode": {
+                  "type": "string",
+                  "description": "Customs tariff number (HS code) of the product"
+                },
+                "weight": {
+                  "$ref": "#/components/schemas/mass"
+                },
+                "length": {
+                  "$ref": "#/components/schemas/length"
+                },
+                "width": {
+                  "$ref": "#/components/schemas/length"
+                },
+                "height": {
+                  "$ref": "#/components/schemas/length"
+                },
+                "onuCode": {
+                  "type": "string",
+                  "description": "UN number of the dangerous goods. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "adrClassification": {
+                  "type": "string",
+                  "description": "ADR classification. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "packagingCode": {
+                  "type": "string",
+                  "description": "Packaging code. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "packagingCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "description": "Number of packagings containing dangerous goods\n\nExpected for `TYPOLOGY_DANGEROUS` and `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` products only."
+                },
+                "packagingType": {
+                  "type": "string",
+                  "description": "Packaging type. Free text, no format is enforced\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description of the dangerous goods\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "environmentalRisk": {
+                  "type": "boolean",
+                  "description": "Indicates if the product presents an environmental risk\n\nExpected for `TYPOLOGY_DANGEROUS`, `TYPOLOGY_DANGEROUS_LIMITED_QUANTITY` and `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` products only."
+                },
+                "technicalName": {
+                  "type": "string",
+                  "description": "Technical name of the dangerous goods\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "quantityCode": {
+                  "type": "string",
+                  "description": "Quantity code. Free text, no list of values is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                },
+                "volumeWeight": {
+                  "type": "number",
+                  "description": "Volumetric weight. No unit is sent with this value\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
                 }
               }
             }
@@ -3386,11 +3951,21 @@
             }
           },
           "comment": {
-            "type": "array",
-            "description": "List of customer comments",
-            "items": {
-              "$ref": "#/components/schemas/scoreComment"
-            }
+            "description": "List of customer comments, or \"-\" if the customer left no comment",
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/scoreComment"
+                }
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "-"
+                ]
+              }
+            ]
           }
         },
         "required": [
@@ -3507,7 +4082,7 @@
                 "description": "Store name"
               },
               "contact": {
-                "$ref": "#/components/schemas/contact"
+                "$ref": "#/components/schemas/storeContact"
               }
             }
           }
@@ -3603,7 +4178,7 @@
           "SERVICE_COMPLEX_INSTALL",
           "SERVICE_PAY_ON_DELIVERY",
           "SERVICE_STANDARD_TAXI",
-          "SERVICE_XL_TAXI\tSimple",
+          "SERVICE_XL_TAXI",
           "SERVICE_WITH_SIGNATURE",
           "SERVICE_GREEN",
           "SERVICE_SHUTTLE",
@@ -3616,7 +4191,8 @@
           "SERVICE_DELIVERY_TO_LOCKER",
           "SERVICE_DELIVERY_TO_PICKUP_POINT",
           "SERVICE_STORE_TO_STORE",
-          "SERVICE_FREIGHT_ELEVATOR"
+          "SERVICE_FREIGHT_ELEVATOR",
+          "SERVICE_BY_PRODUCT"
         ],
         "title": "Delivery service (deliveryService)",
         "description": "Specifies the delivery services available on the platform. ",
@@ -3684,7 +4260,18 @@
           "TYPOLOGY_SMALL_HOUSEHOLD",
           "TYPOLOGY_HOUSEHOLD",
           "TYPOLOGY_LARGE_HOUSEHOLD",
-          "TYPOLOGY_NON_STANDARD"
+          "TYPOLOGY_NON_STANDARD",
+          "TYPOLOGY_PALLET_GENERIC",
+          "TYPOLOGY_DANGEROUS_LIMITED_QUANTITY",
+          "TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY",
+          "TYPOLOGY_HIGHT_VALUE",
+          "TYPOLOGY_FURNITURE",
+          "TYPOLOGY_LIVING_ANIMALS",
+          "TYPOLOGY_MEDICAL_PRODUCTS",
+          "TYPOLOGY_FRAGILE_FURNITURE",
+          "TYPOLOGY_SMALL_FURNITURE",
+          "TYPOLOGY_LARGE_FURNITURE",
+          "TYPOLOGY_ASSEMBLED_FURNITURE"
         ],
         "title": "Product type (productType)",
         "description": "Specifies the product type.",
@@ -3696,7 +4283,171 @@
         "type": "string",
         "enum": [
           "EUR",
-          "GBP"
+          "GBP",
+          "USD",
+          "JPY",
+          "AUD",
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "ANG",
+          "AOA",
+          "ARS",
+          "AWG",
+          "AZN",
+          "BAM",
+          "BBD",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BMD",
+          "BND",
+          "BOB",
+          "BOV",
+          "BRL",
+          "BSD",
+          "BTN",
+          "BWP",
+          "BYR",
+          "BZD",
+          "CAD",
+          "CDF",
+          "CHE",
+          "CHF",
+          "CHW",
+          "CLF",
+          "CLP",
+          "CNY",
+          "COP",
+          "COU",
+          "CRC",
+          "CUC",
+          "CUP",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "FJD",
+          "FKP",
+          "GEL",
+          "GHS",
+          "GIP",
+          "GMD",
+          "GNF",
+          "GTQ",
+          "GYD",
+          "HKD",
+          "HNL",
+          "HRK",
+          "HTG",
+          "HUF",
+          "IDR",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "KES",
+          "KGS",
+          "KHR",
+          "KMF",
+          "KPW",
+          "KRW",
+          "KWD",
+          "KYD",
+          "KZT",
+          "LAK",
+          "LBP",
+          "LKR",
+          "LSL",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MNT",
+          "MOP",
+          "MRO",
+          "MUR",
+          "MVR",
+          "MWK",
+          "MXN",
+          "MXV",
+          "MYR",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PGK",
+          "PHP",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SBD",
+          "SCR",
+          "SDG",
+          "SEK",
+          "SHP",
+          "SLL",
+          "SOS",
+          "SRD",
+          "SSP",
+          "STD",
+          "SVC",
+          "SYP",
+          "SZL",
+          "THB",
+          "TJS",
+          "TMT",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "USN",
+          "UYI",
+          "UYU",
+          "UZS",
+          "VEF",
+          "VND",
+          "VUV",
+          "WST",
+          "XAF",
+          "XCD",
+          "XDR",
+          "XOF",
+          "XPF",
+          "XSU",
+          "XUA",
+          "YER",
+          "ZAR",
+          "ZMW",
+          "ZWL"
         ],
         "description": "Currency, specifies the currency used.",
         "title": "Currency (currency)",
@@ -3712,8 +4463,7 @@
           "m",
           "in",
           "ft-us",
-          "ft",
-          "mi"
+          "ft"
         ],
         "description": "Specifies the unit of length.",
         "default": "cm",
@@ -3722,7 +4472,6 @@
       "massUnit": {
         "type": "string",
         "enum": [
-          "mcg",
           "mg",
           "g",
           "kg",
@@ -3759,7 +4508,6 @@
               "id": "string",
               "subType": "EXCHANGE_PLACE_STORE"
             },
-            "infos": "string",
             "interval": [
               {
                 "start": "string",
@@ -3798,9 +4546,6 @@
           "location": {
             "$ref": "#/components/schemas/addressWithoutSensitiveData"
           },
-          "infos": {
-            "type": "string"
-          },
           "interval": {
             "type": "array",
             "items": {
@@ -3808,7 +4553,7 @@
             }
           },
           "stop": {
-            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithoutInterval"
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval"
           }
         },
         "required": [
@@ -3925,7 +4670,7 @@
             "$ref": "#/components/schemas/contactWithLocalization"
           },
           "stop": {
-            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithoutInterval"
+            "$ref": "./carrier_to_woop.json#/components/schemas/stopWithInterval"
           }
         },
         "required": [
@@ -3968,7 +4713,28 @@
                 "$ref": "#/components/schemas/withContactAndLocalization"
               },
               "delivery": {
-                "$ref": "#/components/schemas/withContactAndLocalization"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/withContactAndLocalization"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "interval": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "bookingId": {
+                              "type": "string",
+                              "description": "Booking identifier returned by the carrier in response to the \"create_booking\" action. Sent only if a time slot has been booked with POST/appointments, whatever the version."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             },
             "required": [
@@ -4213,7 +4979,6 @@
                 "city": "La Madeleine",
                 "country": "FR"
               },
-              "infos": "Doorbell out of order.",
               "interval": [
                 {
                   "start": "2019-12-04T12:30:00+0000",
@@ -4289,7 +5054,7 @@
           },
           "referenceNumber": {
             "type": "string",
-            "description": "Order reference, store number. Can be the same as the orderId."
+            "description": "Order reference, store number. Can be the same as the orderId. Optional, sent if provided by the retailer."
           },
           "productsPrice": {
             "$ref": "#/components/schemas/productPrice"
@@ -4314,12 +5079,28 @@
             "$ref": "./models/expectedPayment.yaml"
           },
           "additionalData": {
-            "$ref": "./models/additionalData.yaml"
+            "type": "array",
+            "nullable": true,
+            "description": "Additional data of the order. Sent from version 1.9.0, can be null or empty.",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "value"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
           }
         },
         "required": [
           "orderId",
-          "referenceNumber",
           "retailer",
           "packages",
           "services"
@@ -4404,7 +5185,7 @@
           },
           "referenceNumber": {
             "type": "string",
-            "description": "Order reference, store number. Can be the same as the orderId."
+            "description": "Order reference, store number. Can be the same as the orderId. Optional, sent if provided by the retailer."
           },
           "productsPrice": {
             "$ref": "#/components/schemas/productPrice"
@@ -4429,16 +5210,19 @@
             "type": "string",
             "description": "Unique quote identifier of the initial order"
           },
+          "deliveryMethodCode": {
+            "type": "string",
+            "description": "Code of the delivery method selected for the quote. Sent only if the quote has a delivery method, whatever the version."
+          },
           "expectedPayment": {
             "$ref": "./models/expectedPayment.yaml"
           },
-          "addtionalData": {
+          "additionalData": {
             "$ref": "./models/additionalData.yaml"
           }
         },
         "required": [
           "orderId",
-          "referenceNumber",
           "retailer",
           "packages",
           "services",
@@ -4530,6 +5314,26 @@
           }
         },
         "title": "Geographical coordinates (coordinates)",
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "description": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "description": "Longitude"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "locationCoordinates": {
+        "type": "object",
+        "nullable": true,
+        "title": "Geographical coordinates of the location (locationCoordinates)",
+        "description": "Specifies the geographical coordinates of the location. Sent from version 1.11.0, can be null.",
         "properties": {
           "latitude": {
             "type": "number",
@@ -4699,6 +5503,9 @@
               "id": "xkzkyuz7n7453"
             }
           },
+          "bookingId": {
+            "$ref": "./models/PickUpPoint/bookingId.json"
+          },
           "": {
             "x-stoplight": {
               "id": "svktr2v0nmgdo"
@@ -4744,13 +5551,14 @@
       },
       "volume": {
         "type": "object",
+        "nullable": true,
         "x-examples": {
           "Example 1": {
             "value": 45,
             "unit": "cm3"
           }
         },
-        "description": "Specifies the volume of a package.",
+        "description": "Specifies the volume of a package. Sent from version 1.11.0, can be null.",
         "title": "Package volume (volume)",
         "required": [
           "value",
@@ -4762,7 +5570,23 @@
           },
           "unit": {
             "enum": [
-              "cm3"
+              "cm3",
+              "mm3",
+              "ml",
+              "l",
+              "kl",
+              "m3",
+              "km3",
+              "tsp",
+              "Tbs",
+              "in3",
+              "fl-oz",
+              "cup",
+              "pnt",
+              "qt",
+              "gal",
+              "ft3",
+              "yd3"
             ]
           }
         }
@@ -4857,6 +5681,9 @@
           },
           {
             "$ref": "#/components/schemas/timeslotSearch"
+          },
+          {
+            "$ref": "#/components/schemas/cancelBooking"
           }
         ],
         "description": "",
@@ -4954,12 +5781,13 @@
               "timeslot_search"
             ]
           },
+          "retailerCode": {
+            "type": "string",
+            "description": "Retailer identifier, if provided"
+          },
           "payload": {
             "type": "object",
             "required": [
-              "picking",
-              "delivery",
-              "services",
               "packages"
             ],
             "properties": {
@@ -4967,29 +5795,7 @@
                 "type": "object",
                 "properties": {
                   "location": {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "enum": [
-                          "exchangePlace"
-                        ]
-                      },
-                      "id": {
-                        "type": "string"
-                      },
-                      "storeId": {
-                        "type": "string"
-                      },
-                      "postalCode": {
-                        "type": "string"
-                      },
-                      "city": {
-                        "type": "string"
-                      },
-                      "country": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/appointmentLocation"
                   },
                   "interval": {
                     "$ref": "#/components/schemas/interval"
@@ -4999,31 +5805,11 @@
               "delivery": {
                 "type": "object",
                 "required": [
-                  "location",
-                  "interval"
+                  "location"
                 ],
                 "properties": {
                   "location": {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "enum": [
-                          "address"
-                        ]
-                      },
-                      "addressLine1": {
-                        "type": "string"
-                      },
-                      "postalCode": {
-                        "type": "string"
-                      },
-                      "city": {
-                        "type": "string"
-                      },
-                      "country": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/appointmentLocation"
                   },
                   "interval": {
                     "$ref": "#/components/schemas/interval"
@@ -5038,11 +5824,123 @@
               },
               "packages": {
                 "type": "array",
+                "description": "Packages of the order. The product type can indicate dangerous goods, but the dangerous goods fields of the products are never sent in this request",
                 "items": {
                   "$ref": "#/components/schemas/package"
                 }
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500,
+                "description": "Maximum number of slots expected"
+              },
+              "storeId": {
+                "type": "string",
+                "description": "Store identifier"
               }
             }
+          }
+        }
+      },
+      "appointmentLocation": {
+        "type": "object",
+        "title": "Appointment location (appointmentLocation)",
+        "description": "Location used to search for a time slot.",
+        "required": [
+          "type",
+          "postalCode",
+          "city",
+          "country"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "address",
+              "exchangePlace"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string"
+          },
+          "addressLine1": {
+            "type": "string",
+            "description": "Full address of the main location"
+          },
+          "addressLine2": {
+            "type": "string",
+            "nullable": true,
+            "description": "Additional address of the location"
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "The postcode of the main address"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name"
+          },
+          "district": {
+            "type": "string",
+            "nullable": true,
+            "description": "Borough name"
+          },
+          "country": {
+            "$ref": "#/components/schemas/country"
+          },
+          "floor": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Specifies the floor of the address in question. Can also be an empty string"
+          },
+          "elevator": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Indicates whether the address has a lift. Can also be an empty string"
+          },
+          "doorCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Door code"
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true,
+            "description": "Additional comments"
+          },
+          "formated": {
+            "type": "string",
+            "description": "Full address on one line"
+          },
+          "coordinates": {
+            "type": "object",
+            "nullable": true,
+            "description": "Geographical coordinates of the location",
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            }
+          },
+          "pickupPointId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Pickup point identifier"
+          },
+          "carrierCode": {
+            "type": "string",
+            "description": "Carrier code"
           }
         }
       },
@@ -5082,8 +5980,7 @@
               "slot": {
                 "type": "object",
                 "required": [
-                  "id",
-                  "expiredAt"
+                  "id"
                 ],
                 "properties": {
                   "id": {
@@ -5092,7 +5989,7 @@
                   },
                   "expiredAt": {
                     "type": "string",
-                    "description": "Slot expiration date"
+                    "description": "Slot expiration date, if any"
                   }
                 }
               }
@@ -5102,6 +5999,44 @@
             "type": "string",
             "x-stoplight": {
               "id": "prf126h5ctflu"
+            }
+          }
+        }
+      },
+      "cancelBooking": {
+        "type": "object",
+        "x-examples": {
+          "Example 1": {
+            "action": "cancel_booking",
+            "payload": {
+              "bookingId": "23DEDE"
+            }
+          }
+        },
+        "description": "cancel_booking for appointments request. Indicates that the action is to cancel a reservation",
+        "title": "cancel_booking",
+        "required": [
+          "action",
+          "payload"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "cancel_booking"
+            ],
+            "description": "Indicates that the action is to cancel a reservation"
+          },
+          "payload": {
+            "type": "object",
+            "required": [
+              "bookingId"
+            ],
+            "properties": {
+              "bookingId": {
+                "type": "string",
+                "description": "Booking identifier returned by the carrier in response to the \"create_booking\" action"
+              }
             }
           }
         }
