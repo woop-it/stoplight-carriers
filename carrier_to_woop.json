@@ -2,8 +2,8 @@
   "openapi": "3.0.2",
   "info": {
     "title": "Carrier to Woop",
-    "description": "This document contains the technical information about Woop APIs for carriers. For any questions or clarifications, please contact the internal technical team.\n\nTo use Carrier to Woop APIs, you must use the confidential access codes provided when you created your carrier account on the platform.\n\nThe version currently available in the documentation is <b>Version 1.6.0</b>",
-    "version": "1.6.0"
+    "description": "This document contains the technical information about Woop APIs for carriers. For any questions or clarifications, please contact the internal technical team.\n\nTo use Carrier to Woop APIs, you must use the confidential access codes provided when you created your carrier account on the platform.\n\nThe version currently available in the documentation is <b>Version 1.11.0</b>",
+    "version": "1.11.0"
   },
   "servers": [
     {
