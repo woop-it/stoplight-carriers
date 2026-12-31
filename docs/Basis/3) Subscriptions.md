@@ -29,6 +29,7 @@ To subscribe to requests and events a first call to **the API [/subscriptions](h
 | pickupPoint    | Callback to receive relay point requests          | [/pickupPoints](https://woop.stoplight.io/docs/carrier/woop_to_carrier.json/paths/~1pickupPoints/get)                                         |
 | label          | Callback to receive label requests                | [/labels/{labelId}](https://woop.stoplight.io/docs/carrier/woop_to_carrier.json/paths/~1labels~1{labelId}/get)                                |
 | loadingIdentifications          | Callback to receive the booking loading information for a pickup point               | [/deliveries/{deliveryId}/loadingIdentifications](woop_to_carrier.json/paths/~1deliveries~1{deliveryId}~1loadingIdentifications)                                |
+| appointments   | Callback to receive requests to search, book or cancel a time slot | [/appointments](https://woop.stoplight.io/docs/carrier/woop_to_carrier.json/paths/~1appointments/post) |
 
 **URL**
 

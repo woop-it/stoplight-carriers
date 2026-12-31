@@ -715,6 +715,118 @@
                       }
                     }
                   }
+                },
+                "Example with dangerous goods (ADR)": {
+                  "value": {
+                    "orderId": "65zq1d5qz1d56q1",
+                    "referenceNumber": "65zq1d5qz1d56q1-456",
+                    "retailer": {
+                      "name": "Enseigne A",
+                      "code": "enseigne-a",
+                      "store": {
+                        "id": "store123",
+                        "name": "Magasin C",
+                        "contact": {
+                          "firstName": "Pierre",
+                          "lastName": "Dupond",
+                          "phone": "+33600000000",
+                          "email": "pierre.dupond@mail.fr"
+                        }
+                      }
+                    },
+                    "picking": {
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "237 rue du Ballon",
+                        "postalCode": "59110",
+                        "city": "La Madeleine",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-04T12:30:00+0000",
+                          "end": "2019-12-04T13:30:00+0000"
+                        }
+                      ]
+                    },
+                    "delivery": {
+                      "location": {
+                        "type": "address",
+                        "addressLine1": "165 avenue de Bretagne",
+                        "postalCode": "59000",
+                        "city": "Lille",
+                        "country": "FR"
+                      },
+                      "interval": [
+                        {
+                          "start": "2019-12-06T13:00:00+0000",
+                          "end": "2019-12-06T15:00:00+0000"
+                        }
+                      ]
+                    },
+                    "packages": [
+                      {
+                        "length": {
+                          "value": 30,
+                          "unit": "cm"
+                        },
+                        "width": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "height": {
+                          "value": 20,
+                          "unit": "cm"
+                        },
+                        "weight": {
+                          "value": 6,
+                          "unit": "kg"
+                        },
+                        "quantity": 1,
+                        "type": "PACKAGE",
+                        "products": [
+                          {
+                            "type": "TYPOLOGY_DANGEROUS",
+                            "label": "Aerosol paint",
+                            "quantity": 6,
+                            "weight": {
+                              "value": 0.5,
+                              "unit": "kg"
+                            },
+                            "onuCode": "1950",
+                            "adrClassification": "2",
+                            "packagingCode": "4G",
+                            "packagingCount": 1,
+                            "environmentalRisk": false,
+                            "technicalName": "AEROSOLS",
+                            "quantityCode": "PBT"
+                          },
+                          {
+                            "type": "TYPOLOGY_DANGEROUS",
+                            "label": "Solvent-based paint",
+                            "quantity": 1,
+                            "weight": {
+                              "value": 2,
+                              "unit": "kg"
+                            },
+                            "onuCode": "1263",
+                            "adrClassification": "3",
+                            "packagingCode": "4G",
+                            "packagingCount": 1,
+                            "packagingType": "III",
+                            "description": "Flammable liquid paint",
+                            "environmentalRisk": false,
+                            "technicalName": "PAINT",
+                            "quantityCode": "PBT",
+                            "volumeWeight": 10
+                          }
+                        ]
+                      }
+                    ],
+                    "services": [
+                      "SERVICE_FRONT_HOME"
+                    ]
+                  }
                 }
               }
             },
@@ -1682,7 +1794,7 @@
                           "unit": "cm"
                         },
                         "weight": {
-                          "value": 3,
+                          "value": 6,
                           "unit": "kg"
                         },
                         "quantity": 1,
@@ -1703,6 +1815,25 @@
                             "environmentalRisk": false,
                             "technicalName": "AEROSOLS",
                             "quantityCode": "PBT"
+                          },
+                          {
+                            "type": "TYPOLOGY_DANGEROUS",
+                            "label": "Solvent-based paint",
+                            "quantity": 1,
+                            "weight": {
+                              "value": 2,
+                              "unit": "kg"
+                            },
+                            "onuCode": "1263",
+                            "adrClassification": "3",
+                            "packagingCode": "4G",
+                            "packagingCount": 1,
+                            "packagingType": "III",
+                            "description": "Flammable liquid paint",
+                            "environmentalRisk": false,
+                            "technicalName": "PAINT",
+                            "quantityCode": "PBT",
+                            "volumeWeight": 10
                           }
                         ]
                       }
@@ -3466,7 +3597,7 @@
             "x-stoplight": {
               "id": "lwd7doaolaw0c"
             },
-            "description": "Is used to indicate the company name if the contact is a professional.\n"
+            "description": "Is used to indicate the company name if the contact is a professional. Sent only to some integrations.\n"
           }
         },
         "x-examples": {
@@ -3549,7 +3680,7 @@
             "x-stoplight": {
               "id": "2x76qnsqfnxno"
             },
-            "description": "Is used to indicate the company name if the contact is a professional.\n"
+            "description": "Is used to indicate the company name if the contact is a professional. Sent only to some integrations.\n"
           }
         },
         "x-examples": {
@@ -3805,7 +3936,7 @@
           },
           "products": {
             "type": "array",
-            "description": "List of products in the package. Sent as an array of products in version 1.1.0 or later\n\nThe dangerous goods fields (`onuCode`, `adrClassification`, `packagingCode`, `packagingCount`, `packagingType`, `description`, `environmentalRisk`, `technicalName`, `quantityCode`, `volumeWeight`) were added in April 2025. They are sent to all integrations in version 1.1.0 or later. In version 1.0.0, none of them is sent, only the product type.\n\nThey depend on the product type. They are expected when the order is created with the current version of the API, but may be missing on orders created another way.\n\nIn POST/appointments, the dangerous goods fields and `originCountry`, `hsCode`, `weight`, `length`, `width`, `height` are never sent.",
+            "description": "List of products in the package. Sent as an array of products in version 1.1.0 or later\n\nThe dangerous goods fields (`onuCode`, `adrClassification`, `packagingCode`, `packagingCount`, `packagingType`, `description`, `environmentalRisk`, `technicalName`, `quantityCode`, `volumeWeight`) were added in April 2025. They are sent to all integrations in version 1.1.0 or later. In version 1.0.0, none of them is sent, only the product type.\n\nThey depend on the product type. They are expected when the order is created with the current version of the API, but may be missing on orders created another way.\n\nThe API does not guarantee whether `weight`, `packagingCount` and `volumeWeight` apply to one unit or to the whole product line: see the \"Product types\" page.\n\nIn POST/appointments, the dangerous goods fields and `originCountry`, `hsCode`, `weight`, `length`, `width`, `height` are never sent.",
             "items": {
               "type": "object",
               "required": [
@@ -3899,11 +4030,11 @@
                 },
                 "adrClassification": {
                   "type": "string",
-                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** ADR classification. Free text, no format is enforced."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** ADR classification, for example `3`. Free text, no format is enforced."
                 },
                 "packagingCode": {
                   "type": "string",
-                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** Packaging code. Free text, no format is enforced."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** Packaging code, for example `4G`. Free text, no format is enforced."
                 },
                 "packagingCount": {
                   "type": "integer",
@@ -3933,7 +4064,7 @@
                 },
                 "volumeWeight": {
                   "type": "number",
-                  "description": "**Optional, for `TYPOLOGY_DANGEROUS` only.** Intended as a volumetric weight in kilograms. Sent as provided by the retailer: no unit is sent with this value and the unit is not checked."
+                  "description": "**Optional, for `TYPOLOGY_DANGEROUS` only.** Number sent as provided by the retailer, without unit."
                 }
               }
             }

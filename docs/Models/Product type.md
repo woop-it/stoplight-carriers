@@ -51,3 +51,4 @@ The product type determines the dangerous goods fields sent in `packages.product
 - Text fields are free text: no format or list of values is enforced.
 - The dangerous goods fields were added in April 2025. They are sent to all integrations in version 1.1.0 or later. In version 1.0.0, only the product type is sent.
 - In the POST/appointments, the product type is sent without the dangerous goods fields.
+- The API does not guarantee whether `weight`, `packagingCount` and `volumeWeight` apply to one unit or to the whole product line, nor which field holds the quantity described by `quantityCode`. Please confirm with Woop before using these values in a dangerous goods declaration.
