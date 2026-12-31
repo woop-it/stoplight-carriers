@@ -2,8 +2,8 @@
   "openapi": "3.0.2",
   "info": {
     "title": "Woop to Carrier",
-    "description": "This document contains the technical information about Woop APIs for carriers. For any questions or clarification, please contact the internal technical team.\n\nTo use \"Carrier to Woop\" APIs, you must use the confidential access codes provided when you created your carrier account on the platform.\n\nThe version currently available in the documentation is **Version 1.6.0**",
-    "version": "1.6.0"
+    "description": "This document contains the technical information about Woop APIs for carriers. For any questions or clarification, please contact the internal technical team.\n\nTo use \"Carrier to Woop\" APIs, you must use the confidential access codes provided when you created your carrier account on the platform.\n\nThe version currently available in the documentation is **Version 1.11.0**",
+    "version": "1.11.0"
   },
   "paths": {
     "/quotes": {
@@ -3895,45 +3895,45 @@
                 },
                 "onuCode": {
                   "type": "string",
-                  "description": "UN number of the dangerous goods. Usually four digits, sometimes prefixed with `UN`. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** UN number of the dangerous goods. Usually four digits, sometimes prefixed with `UN`. Free text, no format is enforced."
                 },
                 "adrClassification": {
                   "type": "string",
-                  "description": "ADR classification. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** ADR classification. Free text, no format is enforced."
                 },
                 "packagingCode": {
                   "type": "string",
-                  "description": "Packaging code. Free text, no format is enforced\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** Packaging code. Free text, no format is enforced."
                 },
                 "packagingCount": {
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 999,
-                  "description": "Number of packagings containing dangerous goods\n\nExpected for `TYPOLOGY_DANGEROUS` and `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` and `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` only.** Number of packagings containing dangerous goods."
                 },
                 "packagingType": {
                   "type": "string",
-                  "description": "Packing group (`I`, `II` or `III`) or type of packaging, as provided by the retailer. Free text, no format is enforced\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Optional, for `TYPOLOGY_DANGEROUS` only.** Packing group (`I`, `II` or `III`) or type of packaging, as provided by the retailer. Free text, no format is enforced."
                 },
                 "description": {
                   "type": "string",
-                  "description": "Description of the dangerous goods\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Optional, for `TYPOLOGY_DANGEROUS` only.** Description of the dangerous goods."
                 },
                 "environmentalRisk": {
                   "type": "boolean",
-                  "description": "Indicates if the product presents an environmental risk\n\nExpected for `TYPOLOGY_DANGEROUS`, `TYPOLOGY_DANGEROUS_LIMITED_QUANTITY` and `TYPOLOGY_DANGEROUS_EXCEPTED_QUANTITY` products only."
+                  "description": "**Expected for all three dangerous goods types.** Indicates if the product presents an environmental risk."
                 },
                 "technicalName": {
                   "type": "string",
-                  "description": "Technical name of the dangerous goods\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** Technical name of the dangerous goods."
                 },
                 "quantityCode": {
                   "type": "string",
-                  "description": "Quantity code. Usual values: `PBT` (gross weight), `PNT` (net weight), `LTR` (litres). Free text, other values are possible\n\nExpected for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Expected for `TYPOLOGY_DANGEROUS` only.** Quantity code. Usual values: `PBT` (gross weight), `PNT` (net weight), `LTR` (litres). Free text, other values are possible."
                 },
                 "volumeWeight": {
                   "type": "number",
-                  "description": "Intended as a volumetric weight in kilograms. Sent as provided by the retailer: no unit is sent with this value and the unit is not checked\n\nOptional, for `TYPOLOGY_DANGEROUS` products only."
+                  "description": "**Optional, for `TYPOLOGY_DANGEROUS` only.** Intended as a volumetric weight in kilograms. Sent as provided by the retailer: no unit is sent with this value and the unit is not checked."
                 }
               }
             }
