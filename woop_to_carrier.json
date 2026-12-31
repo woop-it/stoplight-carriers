@@ -2962,7 +2962,7 @@
                         "location": {
                           "type": "exchangePlace",
                           "id": "13013",
-                          "storeId": "MAGLMMP1",
+                          "storeId": "magasin-a",
                           "postalCode": "59000",
                           "city": "Lille",
                           "country": "FR"
@@ -5688,7 +5688,7 @@
                 "location": {
                   "type": "exchangePlace",
                   "id": "13013",
-                  "storeId": "MAGLMMP1",
+                  "storeId": "magasin-a",
                   "postalCode": "59000",
                   "city": "Lille",
                   "country": "FR"
@@ -5790,7 +5790,7 @@
                 "location": {
                   "type": "exchangePlace",
                   "id": "13013",
-                  "storeId": "MAGLMMP1",
+                  "storeId": "magasin-a",
                   "postalCode": "59000",
                   "city": "Lille",
                   "country": "FR"
