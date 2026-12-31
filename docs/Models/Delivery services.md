@@ -31,5 +31,6 @@ List of the delivery services available when creating an order.
 | `SERVICE_DELIVERY_TO_PICKUP_POINT` | Delivery in a pickup point           |
 | `SERVICE_STORE_TO_STORE`           | Delivery from one store to another   |
 | `SERVICE_FREIGHT_ELEVATOR`         | Delivery by freight elevator         |
+| `SERVICE_BY_PRODUCT`               | Service defined for each product     |
 
 *The set up of delivery services by carrier is manual, please contact us.* 

@@ -81,7 +81,7 @@
             }
           },
           "barcode": {
-            "$ref": "./models/barcode.yaml",
+            "$ref": "../Common/barcode.json",
             "x-stoplight": {
               "id": "jw08ga19citd9"
             }
